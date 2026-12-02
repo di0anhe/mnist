@@ -32,7 +32,7 @@ canvas_result = st_canvas(
     key=f"canvas_{st.session_state.canvas_key}",
 )
 
-if st.button("Prediktera"):
+if st.button("Predict"):
     if canvas_result.image_data is None:
         st.warning("Draw a digit first!")
     else:
@@ -48,14 +48,11 @@ if st.button("Prediktera"):
         img_scaled = scaler.transform(img_array)
         # Gör en prediktion med modellen
         prediction = model.predict(img_scaled)[0]
-        # 
-        #proba = model.predict_proba(img_scaled)[0]
+
 
         st.markdown(f"## Model prediction: **{prediction}**")
 
-        #st.write("Sannolikheter per siffra:")
-        #proba_dict = {str(i): float(f"{p:.2f}") for i, p in enumerate(proba)}
-        #st.bar_chart(proba_dict)
+
 
 if st.button("Clear"):
     st.session_state.canvas_key += 1
