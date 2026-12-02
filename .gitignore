@@ -1,0 +1,6 @@
+model.joblib
+model.pkl
+*.png
+__pycache__/
+.venv*/
+*.pyc
