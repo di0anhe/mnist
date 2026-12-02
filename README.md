@@ -1,4 +1,4 @@
-# MNIST Sifferigenkänning
+# MNIST Digit Recognizer
 
 A Streamlit app that lets you draw a digit (0–9) and predicts it using a trained Extra Trees model.
 

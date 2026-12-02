@@ -4,8 +4,8 @@ import streamlit as st
 from streamlit_drawable_canvas import st_canvas
 from PIL import Image
 
-st.title("Sifferigenkänning")
-st.write("Rita en siffra (0–9) i rutan nedan så gissar modellen vad det är!")
+st.title("MNIST Digit Recognizer")
+st.write("Draw a digit (0–9) in the box below and the model will guess what it is!")
 
 @st.cache_resource
 def load_model():
@@ -14,7 +14,7 @@ def load_model():
 try:
     model, scaler = load_model()
 except FileNotFoundError:
-    st.error("Modellen saknas! Kör `python train_model.py` först.")
+    st.error("Model not found! Run `python train_model.py` first.")
     st.stop()
 
 if "canvas_key" not in st.session_state:
@@ -34,7 +34,7 @@ canvas_result = st_canvas(
 
 if st.button("Prediktera"):
     if canvas_result.image_data is None:
-        st.warning("Rita en siffra först!")
+        st.warning("Draw a digit first!")
     else:
         #konverterar ritytans rådata till en PIL-bild
         img = Image.fromarray(canvas_result.image_data.astype("uint8"))
@@ -51,12 +51,12 @@ if st.button("Prediktera"):
         # 
         #proba = model.predict_proba(img_scaled)[0]
 
-        st.markdown(f"## Modellen gissar: **{prediction}**")
+        st.markdown(f"## Model prediction: **{prediction}**")
 
         #st.write("Sannolikheter per siffra:")
         #proba_dict = {str(i): float(f"{p:.2f}") for i, p in enumerate(proba)}
         #st.bar_chart(proba_dict)
 
-if st.button("Rensa"):
+if st.button("Clear"):
     st.session_state.canvas_key += 1
     st.rerun()
