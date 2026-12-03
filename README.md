@@ -17,11 +17,12 @@ pip install scikit-learn==1.9.1 pandas==2.2.3 joblib streamlit streamlit-drawabl
 
 ### 1. Train the model
 
-This creates `model.joblib` locally (not included in the repo due to file size).
-
-```bash
-python train_model.py
-```
+Open and run `mnist.ipynb` in Jupyter. The notebook:
+- Loads 10 000 MNIST samples and splits them into 60% train / 20% val / 20% test
+- Compares Logistic Regression, Random Forest, and Extra Trees on the validation set
+- Retrains the best model (Extra Trees) on train + val combined
+- Saves the model and scaler to `model.joblib`
+- Evaluates final accuracy on the held-out test set
 
 ### 2. Start the app
 
@@ -35,6 +36,6 @@ Then open [http://localhost:8501](http://localhost:8501) in your browser, draw a
 
 | File | Description |
 |------|-------------|
-| `train_model.py` | Trains an Extra Trees classifier on MNIST and saves `model.joblib` |
+| `mnist.ipynb` | Compares models, retrains best on train+val, saves `model.joblib` |
 | `app.py` | Streamlit app for drawing and predicting digits |
-| `mnist.ipynb` | Notebook comparing Logistic Regression, Random Forest, and Extra Trees |
+| `mnist.py` | Initial data loading and exploration script |
