@@ -27,7 +27,7 @@ Open and run `mnist.ipynb` in Jupyter. The notebook:
 ### 2. Start the app
 
 ```bash
-streamlit run app.py
+streamlit run streamlit_app.py
 ```
 
 Then open [http://localhost:8501](http://localhost:8501) in your browser, draw a digit, and click **Prediktera**.
@@ -37,4 +37,4 @@ Then open [http://localhost:8501](http://localhost:8501) in your browser, draw a
 | File | Description |
 |------|-------------|
 | `mnist.ipynb` | Compares models, retrains best on full dataset, saves `model.joblib` |
-| `app.py` | Streamlit app for drawing and predicting digits |
+| `streamlit_app.py` | Streamlit app for drawing and predicting digits |
