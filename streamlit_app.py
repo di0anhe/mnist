@@ -14,7 +14,7 @@ def load_model():
 try:
     model, scaler = load_model()
 except FileNotFoundError:
-    st.error("Model not found! Run `python train_model.py` first.")
+    st.error("Model not found! Run the notebook `mnist.ipynb` first.")
     st.stop()
 
 if "canvas_key" not in st.session_state:
